@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso Restrito</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+        }
+        #content {
+            display: none; /* Esconde o conteúdo até que a idade seja confirmada */
+            text-align: center;
+        }
+        #form {
+            text-align: center;
+        }
+        #message {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div id="form">
+    <h1>Verifique sua Idade</h1>
+    <label for="dob">Digite sua Data de Nascimento:</label>
+    <input type="date" id="dob" required>
+    <button onclick="checkAge()">Enviar</button>
+</div>
+
+<div id="content">
+    <h2 id="welcomeMessage"></h2>
+    <p id="message"></p>
+</div>
+
+<script>
+    function checkAge() {
+        const dobInput = document.getElementById('dob').value;
+        const dob = new Date(dobInput);
+        const today = new Date();
+        
+        if (dob) {
+            const age = today.getFullYear() - dob.getFullYear();
+            const monthDiff = today.getMonth() - dob.getMonth();
+            
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+                age--;
+            }
+            
+            document.getElementById('form').style.display = 'none';
+            document.getElementById('content').style.display = 'block';
+            
+            if (age >= 18) {
+                document.getElementById('welcomeMessage').innerText = "Pode entrar, felas!";
+            } else {
+                document.getElementById('welcomeMessage').innerText = "Desculpe, você não pode entrar.";
+                document.getElementById('message').innerText = "O Mateus gosta assim.";
+            }
+        } else {
+            alert('Por favor, insira uma data de nascimento válida.');
+        }
+    }
+</script>
+
+</body>
+</html>
+
+</script>
+
+</body>
+</html>
